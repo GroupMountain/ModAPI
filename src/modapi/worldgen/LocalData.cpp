@@ -1,4 +1,5 @@
 #include "modapi/worldgen/LocalData.h"
+#include <ll/api/base/ScopedValue.h>
 #include <ll/api/memory/Hook.h>
 #include <mc/world/level/biome/components/BiomeDecorationFeature.h>
 #include <mc/world/level/biome/systems/BiomeDecorationSystem.h>
@@ -18,9 +19,10 @@ LL_STATIC_HOOK(
     Biome const*                            biome,
     IPreliminarySurfaceProvider const&      preliminarySurfaceProvider
 ) {
-    modapi::LocalData::getInstance().mBlockSource = &source;
-    modapi::LocalData::getInstance().mRandom      = &random;
-    modapi::LocalData::getInstance().mLevelChunk  = nullptr;
+    ll::ScopedValue scope{
+        LocalData::getInstance(),
+        LocalData{&source, nullptr}
+    };
     return origin(lc, source, random, featureList, pass, biome, preliminarySurfaceProvider);
 }
 
@@ -36,9 +38,10 @@ LL_STATIC_HOOK(
     ChunkPos const&    pos,
     std::string const& pass
 ) {
-    modapi::LocalData::getInstance().mBlockSource = nullptr;
-    modapi::LocalData::getInstance().mRandom      = &random;
-    modapi::LocalData::getInstance().mLevelChunk  = &lc;
+    ll::ScopedValue scope{
+        LocalData::getInstance(),
+        LocalData{nullptr, &lc}
+    };
     origin(biome, lc, target, random, pos, pass);
 }
 
@@ -49,7 +52,6 @@ void LocalData::init() {
 }
 
 LocalData& LocalData::getInstance() {
-    init();
     static thread_local LocalData instance;
     return instance;
 }

@@ -1,8 +1,29 @@
 #include "modapi/core/RandomColorLogFormatter.h"
-#include <gmlib/gm/utils/StringUtils.h>
+#include <fmt/color.h>
 #include <ll/api/utils/StringUtils.h>
 
 namespace modapi::inline core {
+namespace {
+std::string gradientText(std::string_view text, mce::Color start, mce::Color end) {
+    auto const  isStart = [](unsigned char ch) { return (ch & 0xc0) != 0x80; };
+    auto const  count   = std::ranges::count_if(text, isStart);
+    auto const  first   = fmt::rgb(start.toARGB() & 0x00ffffff);
+    auto const  last    = fmt::rgb(end.toARGB() & 0x00ffffff);
+    std::string result;
+    for (std::size_t offset = 0, index = 0; offset < text.size(); ++index) {
+        auto next = offset + 1;
+        while (next < text.size() && !isStart(text[next])) ++next;
+        auto const ratio   = count > 1 ? static_cast<double>(index) / (count - 1) : 0.0;
+        auto const channel = [ratio](unsigned char a, unsigned char b) {
+            return static_cast<unsigned char>(a + (b - a) * ratio);
+        };
+        auto const color  = fmt::rgb(channel(first.r, last.r), channel(first.g, last.g), channel(first.b, last.b));
+        result           += fmt::format(fmt::fg(color), "{}", text.substr(offset, next - offset));
+        offset            = next;
+    }
+    return result;
+}
+} // namespace
 
 void RandomColorLogFormatter::format(ll::io::LogMessageView const& view, std::string& buffer) const noexcept {
     if (view.lvl != ll::io::LogLevel::Info) return PatternFormatter::format(view, buffer);
@@ -17,8 +38,8 @@ void RandomColorLogFormatter::format(ll::io::LogMessageView const& view, std::st
         [&](std::string_view line) -> bool {
             PatternFormatter::format(
                 ll::io::LogMessageView{
-                    gmlib::string_utils::gradientText(std::string{line}, start, end),
-                    gmlib::string_utils::gradientText(std::string{view.tit}, end, start),
+                    gradientText(std::string{line}, start, end),
+                    gradientText(std::string{view.tit}, end, start),
                     view.lvl,
                     view.tm
                 },

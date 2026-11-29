@@ -19,7 +19,7 @@ public:
     MOD_NDAPI static CustomGameRuleRegistry& getInstance();
 
 public:
-    CustomGameRuleRegistry& registerGameRuleBool(
+    MOD_API CustomGameRuleRegistry& registerGameRuleBool(
         std::string const& identifier,
         bool               defaultValue,
         bool               requiresCheats        = false,
@@ -29,7 +29,7 @@ public:
         bool               canBeModifiedByPlayer = true
     );
 
-    CustomGameRuleRegistry& registerGameRuleInt(
+    MOD_API CustomGameRuleRegistry& registerGameRuleInt(
         std::string const& identifier,
         int                defaultValue,
         bool               requiresCheats        = false,
@@ -39,7 +39,7 @@ public:
         bool               canBeModifiedByPlayer = true
     );
 
-    CustomGameRuleRegistry& registerGameRuleFloat(
+    MOD_API CustomGameRuleRegistry& registerGameRuleFloat(
         std::string const& identifier,
         float              defaultValue,
         bool               requiresCheats        = false,

@@ -1,5 +1,6 @@
 #include "modapi/item/CustomCreativeItemRegistry.h"
 #include <ll/api/service/Bedrock.h>
+#include <mc/world/item/CreativeItemInitializer.h>
 #include <mc/world/item/registry/CreativeGroupInfo.h>
 #include <mc/world/item/registry/CreativeItemEntry.h>
 #include <mc/world/item/registry/CreativeItemGroupCategory.h>
@@ -73,14 +74,15 @@ bool CustomCreativeItemRegistry::registerCreativeItem(
     ::SharedTypes::CreativeItemCategory category,
     std::string_view                    itemGroup
 ) {
-    if ((int)category >= 1 && (int)category <= 4) {
-        uint32_t groupIndex    = registerCreativeGroup(itemGroup, ::ItemInstance(), category);
-        auto     nextNetworkId = (uint32_t)pImpl->mRegistry->mCreativeNetIdIndex->size() + 1;
-        auto     nextIndex     = (uint32_t)pImpl->mRegistry->mCreativeItems->size();
-        auto     entry         = ::CreativeItemEntry(pImpl->mRegistry, nextNetworkId, item, nextIndex);
-        entry.mGroupIndex      = groupIndex;
-        pImpl->mRegistry->mCreativeItems->push_back(std::move(entry));
-        pImpl->mRegistry->mCreativeNetIdIndex->emplace(nextNetworkId, nextIndex);
+    auto level = ll::service::getLevel();
+    if (level && pImpl->mRegistry && (int)category >= 1 && (int)category <= 4) {
+        uint32_t                  groupIndex   = registerCreativeGroup(itemGroup, ::ItemInstance(), category);
+        auto                      itemRegistry = level->getItemRegistry();
+        ::CreativeItemInitializer initializer(
+            itemRegistry,
+            Bedrock::NotNullNonOwnerPtr(itemRegistry.getCreativeItemRegistry())
+        );
+        initializer._addCreativeItemServer(pImpl->mRegistry->mCreativeGroups->at(groupIndex), item);
         return true;
     }
     return false;

@@ -5,7 +5,7 @@
 #include "modapi/item/types/RepairItems.h"
 #include <mc/deps/nbt/CompoundTag.h>
 #include <mc/deps/shared_types/legacy/item/UseAnimation.h>
-#include <mc/deps/shared_types/v1_26_30/item/ItemDocument.h>
+#include <mc/deps/shared_types/v1_26_50/item/ItemDocument.h>
 #include <mc/world/actor/DefinitionEvent.h>
 #include <mc/world/item/Item.h>
 #include <mc/world/item/ItemComprehensiveLoadResult.h>
@@ -115,14 +115,14 @@ public:
     MOD_API virtual void _init();
 
     MOD_API void initServer(
-        ::SharedTypes::v1_26_30::ItemDocument&&         data,
+        ::SharedTypes::v1_26_50::ItemDocument&&         data,
         ::SemVersion const&                             documentVersion,
         ::Experiments const&                            experiments,
         ::std::optional<::LegacyEventItemComponentData> legacyEventData
     ) override;
 
     MOD_API void initClient(
-        ::SharedTypes::v1_26_30::ItemDocument&& data,
+        ::SharedTypes::v1_26_50::ItemDocument&& data,
         ::SemVersion const&                     documentVersion,
         ::Experiments const&                    experiments,
         ::std::optional<::ItemIconInfo> (*iconFactory)(::std::string const&, int)

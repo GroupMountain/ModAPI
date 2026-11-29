@@ -6,7 +6,8 @@ ModAPI 是 GroupMountain 维护的 Minecraft Bedrock Dedicated Server 模组开�
 
 - 自定义物品、护甲、工具和食物组件注册接口
 - 自定义合成、熔炉、酿造、切石、锻造等配方接口
-- 自定义游戏规则、世界生成特征、战利品表、状态效果和实体接口
+- 自定义游戏规则和世界生成特征（26.60 暂不注入自定义放置规则）
+- 原生自定义方块注册，不绑定行为包
 - Addons 加载支持
 - 基于 xmake 的构建流程，并在构建后生成 DLL、PDB、LIB、头文件和 `manifest.json`
 
@@ -16,8 +17,8 @@ ModAPI 是 GroupMountain 维护的 Minecraft Bedrock Dedicated Server 模组开�
 - [xmake](https://xmake.io/)
 - C++20 编译环境
 - 依赖包：
-  - LeviLamina `26.51.*`
-  - GMLIB `26.51.0`
+  - BDS `1.26.60.6`、LeviLamina `26.60.5`
+  - GMLIB `26.60.0`
 
 依赖仓库已在 `xmake.lua` 中配置：
 
@@ -27,9 +28,11 @@ ModAPI 是 GroupMountain 维护的 Minecraft Bedrock Dedicated Server 模组开�
 ## 构建
 
 ```bash
-xmake f -m release
+xmake f -m release --native_block_catalog="path/to/bedrock_runtime_data"
 xmake
 ```
+
+构建和运行均使用 `v26.60.6-server.17` 的 `bedrock_runtime_data`。`registerBlock()` 在启动加载阶段提交定义；返回成功表示已排队，具体定义由 BDS 在加载方块时解析。
 
 构建完成后，产物会复制到 `bin/` 目录，主要包括：
 

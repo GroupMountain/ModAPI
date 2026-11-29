@@ -7,6 +7,12 @@ add_repositories("groupmountain-repo https://github.com/GroupMountain/xmake-repo
 
 set_toolchains("clang-cl")
 
+option("native_block_catalog")
+    set_default("")
+    set_showmenu(true)
+    set_description("Path to the required 26.60.6-server.17 symbol catalog")
+option_end()
+
 option("gmlib_dir")
     set_default("")
     set_showmenu(true)
@@ -20,7 +26,7 @@ else
     gmlib_dir = path.absolute(gmlib_dir)
 end
 
-add_requires("levilamina 26.51.*", {configs = {target_type = "server"}})
+add_requires("levilamina 26.60.5", {configs = {target_type = "server"}})
 add_requires("zstr 1.0.8", "minizip-ng 4.0.9")
 if gmlib_dir then
 target("static")
@@ -35,7 +41,7 @@ target("shared")
     add_includedirs(path.join(gmlib_dir, "shared", "include"), {public = true})
     add_links("GMLIB", {public = true})
 else
-    add_requires("gmlib 26.51.0")
+    add_requires("gmlib 26.60.0")
 end
 
 if not has_config("vs_runtime") then
@@ -44,6 +50,7 @@ end
 
 target("ModAPI")
     add_rules("linkrule")
+    add_syslinks("delayimp")
     add_cxflags(
         "/EHsc",
         "/utf-8",
@@ -120,4 +127,5 @@ target("ModAPI")
         os.mkdir(path.join(target_dir, "include"))
         os.cp(path.join(os.projectdir(), "include", "**.h"), path.join(target_dir, "include"), { rootdir = path.join(os.projectdir(), "include") })
         os.cp(path.join(os.projectdir(), "build", "config", "**.h"), path.join(target_dir, "include"), { rootdir = path.join(os.projectdir(), "build", "config") })
+
     end)

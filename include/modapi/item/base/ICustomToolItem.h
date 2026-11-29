@@ -33,7 +33,12 @@ public:
 
     MOD_API bool canDestroySpecial(Block const& block) const override;
 
-    MOD_API void executeEvent(::ItemStackBase& item, ::std::string const& ev, ::RenderParams& rp) const override;
+    MOD_API void executeEvent(
+        ::ItemStackBase&     item,
+        ::std::string const& ev,
+        ::HandSlot           handSlot,
+        ::RenderParams&      rp
+    ) const override;
 
     MOD_API void _init() override;
 };

@@ -21,7 +21,15 @@ rule("linkrule")
 
         local envs = os.joinenvs(target:pkgenvs(), os.getenvs())
         local searchpaths = path.splitenv(envs.PATH or envs.Path or envs.path or "")
-        local data = assert(find_file("bedrock_runtime_data", searchpaths), "Cannot find bedrock_runtime_data")
+        local catalog = config.get("native_block_catalog")
+        assert(type(catalog) == "string" and catalog ~= "", "Set --native_block_catalog to the 26.60.6-server.17 catalog")
+        local data = path.absolute(catalog, os.projectdir())
+        assert(os.isfile(data), "Native block catalog does not exist")
+        local digest = os.iorunv("python", {
+            "-c", "import hashlib, pathlib, sys; print(hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest())", data
+        }):trim()
+        assert(digest == "61d5ecbf68787768384665e6e878bd6cdcbe81c5af33c803567e7e97692072ba",
+            "Native blocks require the verified 26.60.6-server.17 catalog")
         local link = assert(find_file("prelink.exe", searchpaths), "Cannot find prelink.exe")
 
         local inputs = {}

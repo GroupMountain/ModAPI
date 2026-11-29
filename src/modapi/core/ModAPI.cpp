@@ -1,5 +1,6 @@
 #include "modapi/core/ModAPI.h"
 #include "modapi/Version.h"
+#include "modapi/block/NativeBlockLoader.h"
 #include "modapi/core/Gloabl.h"
 #include "modapi/core/RandomColorLogFormatter.h"
 #include <gmlib/gm/io/FileUtils.h>
@@ -30,6 +31,7 @@ bool ModAPI::load() {
             0b0010
         )
     );
+    if (!block::installNativeBlockLoader()) return false;
     correctManifest();
     printLogo();
     return true;

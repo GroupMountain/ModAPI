@@ -14,8 +14,8 @@ CustomFurnaceRecipeBase::CustomFurnaceRecipeBase(
     ::ItemInstance const&            output,
     std::vector<std::string> const&  craftingTags
 )
-: mInput(::ItemStackBase(input.pImpl->mType, input.pImpl->mCount, input.pImpl->mAux)),
-  mOutput(output) {
+: mOutput(output) {
+    mInput.reinit(input.pImpl->mType, input.pImpl->mCount, input.pImpl->mAux);
     for (auto& tag : craftingTags) {
         mTags.emplace_back(tag);
     }

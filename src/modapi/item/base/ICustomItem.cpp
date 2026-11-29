@@ -134,7 +134,7 @@ std::string ICustomItem::getInteractButtonText() const { return "action.interact
 std::string ICustomItem::getInteractText(::Player const&) const { return getInteractButtonText(); }
 
 void ICustomItem::initServer(
-    ::SharedTypes::v1_26_30::ItemDocument&&         data,
+    ::SharedTypes::v1_26_50::ItemDocument&&         data,
     ::SemVersion const&                             documentVersion,
     ::Experiments const&                            experiments,
     ::std::optional<::LegacyEventItemComponentData> legacyEventData
@@ -143,7 +143,7 @@ void ICustomItem::initServer(
 }
 
 void ICustomItem::initClient(
-    ::SharedTypes::v1_26_30::ItemDocument&& data,
+    ::SharedTypes::v1_26_50::ItemDocument&& data,
     ::SemVersion const&                     documentVersion,
     ::Experiments const&                    experiments,
     ::std::optional<::ItemIconInfo> (*iconFactory)(::std::string const&, int)

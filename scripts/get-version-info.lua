@@ -2,6 +2,15 @@ _cached_version_info = nil
 
 function get_version_info()
     if not _cached_version_info then
+        if not os.exists(path.join(os.projectdir(), ".git")) then
+            _cached_version_info = {
+                major = 26,
+                minor = 60,
+                patch = 0,
+                version_str = "26.60.0"
+            }
+            return _cached_version_info
+        end
         local major, minor, patch, suffix = os.iorun("git describe --tags --abbrev=0 --always"):match("v(%d+)%.(%d+)%.(%d+)(.*)")
         if not major then major, minor, patch = 0, 0, 0 end
 

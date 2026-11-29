@@ -116,12 +116,14 @@ LL_TYPE_INSTANCE_HOOK(
     ::Recipes,
     &::Recipes::init,
     void,
-    ::ResourcePackManager&   resourcePackManager,
-    ::ExternalRecipeStore&   recipeStorage,
-    ::BaseGameVersion const& baseGameVersion,
-    ::Experiments const&     experiments
+    ::ResourcePackManager&     resourcePackManager,
+    ::ExternalRecipeStore&     recipeStorage,
+    ::IAssetLoadWorkQueue&     queue,
+    ::BaseGameVersion const&   baseGameVersion,
+    ::Experiments const&       experiments,
+    ::IEducationOptions const& educationOptions
 ) {
-    origin(resourcePackManager, recipeStorage, baseGameVersion, experiments);
+    origin(resourcePackManager, recipeStorage, queue, baseGameVersion, experiments, educationOptions);
     auto& manager            = *CustomRecipeRegistry::getInstance().pImpl;
     manager.mRecipesRegistry = this;
     static ::Json::Reader reader;

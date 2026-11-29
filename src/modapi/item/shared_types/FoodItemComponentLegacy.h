@@ -49,7 +49,7 @@ public:
     explicit FoodItemComponentLegacy(Item& owner) : mOwner(owner) {}
 
 public:
-    virtual int getNutrition() const;
+    int getNutrition() const override;
 
     virtual float getSaturationModifier() const;
 
@@ -57,7 +57,7 @@ public:
 
     virtual ::Item const* eatItem(::ItemStack& instance, ::Actor& actor, ::Level& level);
 
-    virtual void use(::ItemOnUseResult& result, ::ItemStack& item, ::Player& player);
+    void use(::ItemOnUseResult& result, ::ItemStack& item, ::Player& player, ::HandSlot handSlot) override;
 
     virtual ::Item const* useTimeDepleted(
         ::ItemUseMethod& itemUseMethod,

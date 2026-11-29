@@ -6,13 +6,16 @@ namespace modapi::inline worldgen {
 ICustomFeature::ICustomFeature()  = default;
 ICustomFeature::~ICustomFeature() = default;
 std::optional<BlockPos> ICustomFeature::place(IFeature::PlacementContext const& context) const {
-    std::shared_ptr<BlockHelper> helper{};
-    if (LocalData::getInstance().mBlockSource) {
-        helper = std::make_shared<BlockHelper>(LocalData::getInstance().mBlockSource);
-    } else {
-        helper = std::make_shared<BlockHelper>(LocalData::getInstance().mLevelChunk);
+    auto const& local = LocalData::getInstance();
+    if (local.mBlockSource) {
+        BlockHelper helper(local.mBlockSource);
+        return this->place(helper, context.mPos, context.mRandom);
     }
-    return this->place(*helper, context.mPos, *LocalData::getInstance().mRandom);
+    if (local.mLevelChunk) {
+        BlockHelper helper(local.mLevelChunk);
+        return this->place(helper, context.mPos, context.mRandom);
+    }
+    return std::nullopt;
 }
 
 } // namespace modapi::inline worldgen

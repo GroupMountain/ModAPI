@@ -103,7 +103,7 @@ LL_TYPE_INSTANCE_HOOK(
 ) {
     auto* result = origin(loc, std::move(pack));
     if (auto& manifest = mImpl->mPack->mManifest; manifest && manifest->mPackOrigin == PackOrigin::Test) {
-        AddonsLoader::getInstance().pImpl->mPackListCache.push_back(pack->mManifest->mIdentity->asString());
+        AddonsLoader::getInstance().pImpl->mPackListCache.push_back(manifest->mIdentity->asString());
     }
     return result;
 }

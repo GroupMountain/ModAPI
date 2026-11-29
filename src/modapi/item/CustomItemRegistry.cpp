@@ -81,12 +81,13 @@ LL_STATIC_HOOK(
     HookPriority::Normal,
     &::VanillaItems::registerItems,
     void,
-    ::cereal::ReflectionCtx& ctx,
-    ::ItemRegistryRef        itemRegistry, /*NOLINT*/
-    ::BaseGameVersion const& baseGameVersion,
-    ::Experiments const&     experiments
+    ::cereal::ReflectionCtx&   ctx,
+    ::ItemRegistryRef          itemRegistry, /*NOLINT*/
+    ::BaseGameVersion const&   baseGameVersion,
+    ::Experiments const&       experiments,
+    ::IEducationOptions const& educationOptions
 ) {
-    origin(ctx, itemRegistry, baseGameVersion, experiments);
+    origin(ctx, itemRegistry, baseGameVersion, experiments, educationOptions);
     auto& manager     = *CustomItemRegistry::getInstance().pImpl;
     manager.mRegistry = itemRegistry.mWeakRegistry.lock().get();
     auto& registry    = *manager.mRegistry;

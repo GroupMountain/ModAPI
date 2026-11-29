@@ -14,7 +14,7 @@ Recipe::Recipe()
   mPriority(0),
   mRecipeNetId(0u),
   mMyIngredients(),
-  mResults(std::vector<::ItemInstance>{}),
+  mResults(),
   mUnlockingRequirement(),
   mRecipeDataVersion(),
   mTag() {}

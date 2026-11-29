@@ -136,6 +136,15 @@ class HeaderPatchManager:
 def main(project_path: str, levilamina_path: str) -> None:
     """主函数"""
     HeaderPatchManager.patch_humanoid_armor_item_header(project_path, levilamina_path)
+    descriptor = os.path.join("mc", "world", "item", "ItemDescriptor.h")
+    with HeaderPatcher(
+        os.path.join(levilamina_path, descriptor),
+        os.path.join(project_path, "include", descriptor)
+    ) as patcher:
+        patcher.find_and_insert(
+            "ItemDescriptor() { mImpl = nullptr; }",
+            "\n    ItemDescriptor(::ItemDescriptor const& rhs);"
+        )
 
 if __name__ == "__main__":
     if len(sys.argv) < 3:

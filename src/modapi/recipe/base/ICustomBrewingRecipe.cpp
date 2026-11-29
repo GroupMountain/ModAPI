@@ -1,8 +1,7 @@
 #include "modapi/recipe/base/ICustomBrewingRecipe.h"
+#include "mc/world/item/ItemDescriptor.h"
 #include "modapi/recipe/SharedTypes.h"
 #include <mc/world/item/Item.h>
-#include <mc/world/item/ItemDescriptor.h>
-#include <mc/world/item/ItemStackBase.h>
 
 namespace {
 

@@ -19,7 +19,7 @@ bool FoodItemComponentLegacy::canAlwaysEat() const { return mCanAlwaysEat; }
 
 ::Item const* FoodItemComponentLegacy::eatItem(::ItemStack&, ::Actor&, ::Level&) { return nullptr; }
 
-void FoodItemComponentLegacy::use(::ItemOnUseResult&, ::ItemStack&, ::Player&) {}
+void FoodItemComponentLegacy::use(::ItemOnUseResult&, ::ItemStack&, ::Player&, ::HandSlot) {}
 
 ::Item const*
 FoodItemComponentLegacy::useTimeDepleted(::ItemUseMethod&, ::ItemStack const&, ::ItemStack&, ::Player&, ::Level&) {
